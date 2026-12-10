@@ -390,6 +390,32 @@
         "excerpt": "more flexibility, relaxation, and harmony in everyday life",
         "content": "Yoga in Leipzig — more flexibility, relaxation, and harmony in everyday life\nWould you like to try yoga in Leipzig and treat your body to some care? Yoga combines mindful movement, breathing practices, and relaxation. It is a wonderful opportunity to escape the hustle and bustle of everyday life, restore inner balance, and develop a better awareness of your body.\nWhat is yoga?\nYoga is a holistic practice that unites body and mind through movement, breathing exercises, and concentration."
       }
+    },
+    {
+      "id": 16,
+      "image": "assets/blog/1000105905-jpg-ac9907a6.jpg",
+      "visible": true,
+      "order": 16,
+      "de": {
+        "title": "Yoga für Anfänger in Leipzig – Wie fängt man richtig an?",
+        "excerpt": "Du möchtest mit Yoga beginnen, weißt aber nicht, wie du anfangen sollst? Dann bist du hier genau richtig!",
+        "content": "Yoga ist für Menschen jeden Alters und mit unterschiedlichem Fitnesslevel geeignet. Du musst keineswegs sportlich oder sehr beweglich sein, um mit dem Praktizieren zu beginnen.\nMuss man beweglich sein, um Yoga zu machen?\nNein! Das ist eines der verbreitetsten Missverständnisse über Yoga."
+      },
+      "uk": {
+        "title": "Йога для початківців у Лейпцигу – як правильно почати?",
+        "excerpt": "Хочеш почати займатися йогою, але не знаєш, з чого почати? Тоді ти потрапив за адресою!",
+        "content": "Йога підходить людям різного віку та з різним рівнем фізичної підготовки. Тобі зовсім не обов'язково бути спортивним чи дуже гнучким, щоб почати займатися.\nЧи потрібно бути гнучким, щоб займатися йогою?\nНі! Це одне з найпоширеніших упереджень щодо йоги."
+      },
+      "ru": {
+        "title": "Йога для начинающих в Лейпциге – как правильно начать?",
+        "excerpt": "Хочешь начать заниматься йогой, но не знаешь, с чего начать? Тогда ты попал по адресу!",
+        "content": "Йога подходит людям разного возраста и с разным уровнем физической подготовки. Тебе совершенно не обязательно быть спортивным или очень гибким, чтобы начать заниматься.\nНужно ли быть гибким, чтобы заниматься йогой?\nНет! Это одно из самых распространённых заблуждений о йоге."
+      },
+      "en": {
+        "title": "Yoga for Beginners in Leipzig – How to Start Right?",
+        "excerpt": "Want to start practicing yoga but don't know where to begin? Then you've come to the right place!",
+        "content": "Yoga is suitable for people of all ages and different fitness levels. You definitely do not need to be athletic or very flexible to start practicing.\nDo you need to be flexible to do yoga?\nNo! This is one of the most common misconceptions about yoga."
+      }
     }
   ]
 }
