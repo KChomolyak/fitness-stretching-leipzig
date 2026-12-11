@@ -208,6 +208,12 @@
           "image": "assets/gallery/1000106178-jpg-7cddf0c3.jpg",
           "visible": true,
           "order": 35
+        },
+        {
+          "id": "studio-3ff9ea736b27",
+          "image": "assets/gallery/1000106178-jpg-3113feee.jpg",
+          "visible": true,
+          "order": 36
         }
       ]
     },
