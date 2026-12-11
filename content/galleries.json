@@ -220,6 +220,12 @@
           "image": "assets/gallery/1000106178-jpg-24b06ebf.jpg",
           "visible": true,
           "order": 36
+        },
+        {
+          "id": "studio-3291352a0888",
+          "image": "assets/gallery/1000106178-jpg-892a6731.jpg",
+          "visible": true,
+          "order": 37
         }
       ]
     },
