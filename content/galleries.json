@@ -48,12 +48,6 @@
           "order": 8
         },
         {
-          "id": "studio-09",
-          "image": "assets/gallery/gallery-09.jpg",
-          "visible": true,
-          "order": 9
-        },
-        {
           "id": "studio-11",
           "image": "assets/gallery/gallery-11.jpg",
           "visible": true,
