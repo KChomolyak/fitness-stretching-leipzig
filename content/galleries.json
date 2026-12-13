@@ -54,12 +54,6 @@
           "order": 9
         },
         {
-          "id": "studio-10",
-          "image": "assets/gallery/gallery-10.jpg",
-          "visible": true,
-          "order": 10
-        },
-        {
           "id": "studio-11",
           "image": "assets/gallery/gallery-11.jpg",
           "visible": true,
