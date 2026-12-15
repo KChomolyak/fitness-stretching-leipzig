@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "source": "google-parsing",
   "googleUrl": "https://share.google/effulA2MOSSWAdJMj",
-  "resolvedGoogleUrl": "https://www.google.com/maps/place/Fitness+Stretching+Leipzig/@51.344344,12.3965369,17z/data=!4m8!3m7!1s0x47a6f9cd7c1f2169:0x31346af8aa14f495!8m2!3d51.344344!4d12.3965369!9m1!1b1!16s%2Fg%2F11lybnpzzm?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
-  "lastUpdated": "2026-12-15T13:45:12.490Z",
+  "resolvedGoogleUrl": "https://www.google.com/maps/place/Fitness+Stretching+Leipzig/@51.344344,12.3965369,17z/data=!3m1!4b1!4m6!3m5!1s0x47a6f9cd7c1f2169:0x31346af8aa14f495!8m2!3d51.344344!4d12.3965369!16s%2Fg%2F11lybnpzzm?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+  "lastUpdated": "2026-12-15T14:44:11.561Z",
   "rating": 5,
-  "totalReviewCount": 5,
+  "totalReviewCount": 50,
   "reviews": [
     {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT25BdFUxSXRNa1puVWsxTE0zbzFWMjVpYzE5TVNWRRAB",
@@ -30,22 +30,6 @@
       "relativeTime": "vor 2 Tagen",
       "text": "Ein wundervolles Studio mit einer unglaublich herzlichen Atmosphäre und einer großartigen Trainerin! Hier bekommt man nicht nur ein professionelles Stretching- und Fitnesstraining, sondern auch ganz viel positive Energie und Wohlbefinden. Man fühlt sich einfach wohl und kommt immer wieder gerne. Eine absolute Herzensempfehlung! ❤️",
       "authorPhoto": "https://lh3.googleusercontent.com/a/ACg8ocKSl2SAeKwIT0LGZzxQQQSs02BNZCb5e6BrVTLvfcYZ3on6sw=w36-h36-p-rp-mo-br100"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT21Ga1Z6WkpjSFUyV1ZwVmVrOXhWV1p6Y2pnd01IYxAB",
-      "author": "Дария",
-      "rating": 5,
-      "relativeTime": "vor einem Monat",
-      "text": "Das beste Fitnessstudio, das ich bisher in Leipzig erlebt habe!\nEine unglaublich aufmerksame, kreative und herzliche Trainerin, die jedes Training abwechslungsreich gestaltet und mit viel Leidenschaft ein tolles …",
-      "authorPhoto": "https://lh3.googleusercontent.com/a/ACg8ocLfDWo97Am5gUg4YR5NLMbemqU05NcvxucgHHqJEUiAWm2OKQ=w36-h36-p-rp-mo-br100"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tjeWNXNDBiVWhGZFVjeVRrcGhOMGw0VTBKSVpsRRAB",
-      "author": "Ольга Романюк",
-      "rating": 5,
-      "relativeTime": "vor einem Monat",
-      "text": "Ich besuche das Studio Fitness Stretching Leipzig sehr gerne und bin wirklich begeistert! Die Trainerin ist äußerst professionell, freundlich und herzlich. Sie erklärt jede Übung verständlich, gibt hilfreiche Tipps und unterstützt einen …",
-      "authorPhoto": "https://lh3.googleusercontent.com/a/ACg8ocLITiN59QXZ9PPaA05rExdjmmK6WCpxAKuSdiblz0G0quLw=w36-h36-p-rp-mo-br100"
     }
   ]
 }
