@@ -494,6 +494,32 @@
         "excerpt": "flexibility, inner peace, and harmony of body and soul",
         "content": "Discover yoga at Fitness Stretching Leipzig! Yoga is a wonderful opportunity to bring body and mind into harmony, improve flexibility, and find more peace and balance in everyday life.\n\nOur yoga classes are designed for adults who want to move more, relax, and take time for themselves, regardless of fitness level and experience.\n\nWhat are the benefits of yoga?\n\nRegular yoga practice can have a positive effect on physical and emotional well-being:\n\n- Improvement of flexibility and mobility.\n- Development of balance and posture.\n- Strengthening of muscles.\n- Improvement of body awareness.\n- Support in stress reduction and relaxation.\n- Promotion of concentration and inner balance.\n\nYoga for beginners and advanced practitioners in Leipzig\n\nYoga is suitable for people of various fitness levels and age groups. Through mindful movements, breathing techniques, and various body postures, you will learn to better feel your body and deal with muscle tension.\n\nAt Fitness Stretching Leipzig, we create a pleasant atmosphere and value a mindful approach to your own body. Everyone can practice at their own pace and work towards personal goals.\n\nGive yourself time to rest!\n\nAre you looking for yoga in Leipzig, want to improve your flexibility, or simply recharge your energy? Come to the yoga classes at Fitness Stretching Leipzig.\n\nWe look forward to seeing you!"
       }
+    },
+    {
+      "id": 20,
+      "image": "assets/blog/img_5803-jpeg-4c5ad9ea.jpg",
+      "visible": true,
+      "order": 20,
+      "de": {
+        "title": "Test",
+        "excerpt": "Testartikel",
+        "content": "Dies ist ein Testartikel"
+      },
+      "uk": {
+        "title": "Тест",
+        "excerpt": "Тестова стаття",
+        "content": "Це тестова стаття"
+      },
+      "ru": {
+        "title": "Тест",
+        "excerpt": "Тестовая статья",
+        "content": "Это тестовая статья"
+      },
+      "en": {
+        "title": "Test",
+        "excerpt": "Test article",
+        "content": "This is a test article"
+      }
     }
   ]
 }
