@@ -80,7 +80,7 @@ en:['Book a class','Choose a class. Your membership will be checked on arrival.'
 const api='https://app.fitness-stretching-leipzig.de/api/partner-classes';
 const params=new URLSearchParams(location.search);
 const code=params.get('partner');
-const provider=params.getAll('partner').length===1 && ['usc','wellpass'].includes(code) ? code : null;
+const provider=params.getAll('partner').length===1 && ['usc','wellpass','instagram','google'].includes(code) ? code : null;
 const instructions={
  de:'Bitte öffne den Buchungslink aus dem Studioprofil in deiner Partner-App, um einen Platz zu buchen.',
  uk:'Щоб забронювати місце, відкрий посилання на запис у профілі студії в застосунку свого партнера.',
@@ -108,6 +108,16 @@ function render(){
  document.title=t[0]+' · Fitness Stretching Leipzig';
  $('back').href='./?lang='+lang+'#schedule';
  for(const [id,i] of [['title',0],['hint',1],['today',2],['note',8]])$(id).textContent=t[i];
+ if(provider==='instagram'||provider==='google'){
+   const [hint,note]={
+     de:['Wähle einen Kurs und buche deinen Platz.','Alle Zeiten in Leipziger Ortszeit.'],
+     uk:['Вибери заняття та забронюй місце.','Час вказано за Лейпцигом.'],
+     ru:['Выберите занятие и забронируйте место.','Указано местное время Лейпцига.'],
+     en:['Choose a class and book your spot.','All times are local to Leipzig.']
+   }[lang];
+   $('hint').textContent=hint;
+   $('note').textContent=note;
+ }
  if(!provider){$('hint').textContent=instructions[lang];$('hint').style.fontWeight='bold';$('title').textContent={de:'Kursplan',uk:'Розклад занять',ru:'Расписание занятий',en:'Class schedule'}[lang]};
  $('prev').setAttribute('aria-label',t[3]);$('next').setAttribute('aria-label',t[4]);
  $('days').replaceChildren();$('list').replaceChildren();
