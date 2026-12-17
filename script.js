@@ -96,7 +96,7 @@ function initBlogCarousel(){
 }
 function renderBlog(){
  const lang=currentLang(), grid=document.getElementById('blogGrid'); if(!grid)return;
- const arts=blogData.articles.filter(a=>a.visible!==false).sort((a,b)=>(a.order||a.id)-(b.order||b.id));if(desktopBlogMedia.matches)arts.reverse();
+ const arts=blogData.articles.filter(a=>a.visible!==false).sort((a,b)=>Number(b.id)-Number(a.id));
  grid.innerHTML=arts.map(a=>{const x=a[lang]||a.de;return `<article class="blog-card"><img src="${a.image}" alt="${x.title.replace(/"/g,'&quot;')}" loading="lazy"><div><h3>${x.title}</h3><p>${x.excerpt||''}</p><button class="btn outline blog-open" data-article="${a.id}">${translations[lang].readMore}</button></div></article>`}).join('');
  document.querySelectorAll('.blog-open').forEach(b=>b.onclick=()=>openArticle(Number(b.dataset.article))); initBlogCarousel();
 }
