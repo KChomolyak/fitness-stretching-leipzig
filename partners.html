@@ -39,12 +39,19 @@ time{min-width:112px;font-weight:bold}
 footer{padding-top:22px;border-top:1px solid #d9cfbf;margin-top:30px;font-size:14px}
 footer a{margin-right:18px;text-decoration:underline}
 @media(max-width:650px){main{padding-top:22px}.links{display:grid;grid-template-columns:1fr;gap:6px}.links a{padding:13px;font-size:15px}.row{display:grid;grid-template-columns:auto 1fr;padding:14px}.row strong{font-size:19px}.row a,.row small{grid-column:1/-1}time{min-width:0;font-size:14px}.bar{flex-wrap:wrap;margin-top:22px}#days{gap:4px}#days b{font-size:21px}header a{font-size:14px}nav button{padding:10px}}
+dialog{margin:auto;border:none;color:inherit;padding:26px;border-radius:20px;background:#fffaf2;width:min(430px,94vw);max-height:92dvh}
+dialog::backdrop{background:#25190eb0}
+dialog label,dialog input,dialog select,dialog button{display:block;width:100%;margin:10px 0}
+dialog input,dialog select{border:1px solid #d9cfbf;background:white;padding:12px;border-radius:10px;font-size:16px}
+dialog a{text-decoration:underline;font-size:14px}
+#result{font-weight:bold;overflow-wrap:anywhere}
+.action:after{content:none}
+#hint{margin-top:12px}
 </style></head>
 <body>
 <header><a id="back" href="./#schedule">← Fitness Stretching Leipzig</a><select id="lang" aria-label="Sprache / Language"><option value="de">DE</option><option value="uk">UA</option><option value="ru">RU</option><option value="en">EN</option></select></header>
 <main>
 <h1 id="title"></h1><p>Lutherstraße 14 · Leipzig</p>
-<div class="links"><a target="_blank" rel="noopener noreferrer" href="https://urbansportsclub.com/en/venues/fitness-stretching-leipzig?view=new">Urban Sports Club</a><a target="_blank" rel="noopener noreferrer" href="https://de.egym-wellpass.com/de-de/gym-finder/leipzig-fitness-stretching">EGYM Wellpass</a></div>
 <small id="hint"></small>
 <div class="bar"><h2 id="month"></h2><nav><button id="prev">←</button><button id="today"></button><button id="next">→</button></nav></div>
 <div id="days"></div>
@@ -52,46 +59,31 @@ footer a{margin-right:18px;text-decoration:underline}
 <small id="note"></small>
 <footer><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
 </main>
+<dialog id="modal" aria-labelledby="course">
+<h2 id="course"></h2><p id="when"></p>
+<form id="reserve">
+<label><span id="lp"></span><select id="provider" required><option value="">—</option><option value="usc">Urban Sports Club</option><option value="wellpass">EGYM Wellpass</option></select></label>
+<label><span id="ln"></span><input id="client" autocomplete="name" required minlength="2" maxlength="90"></label>
+<label><span id="lt"></span><input id="phone" type="tel" autocomplete="tel" placeholder="+49 …" required maxlength="24"></label>
+<a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz ↗</a>
+<button class="action" id="submit"></button></form>
+<p role="status" id="result"></p>
+<button id="close"></button></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const words={
-de:['Kursplan für Mitglieder','Die Links öffnen unser Studioprofil. Bitte prüfe dort, welche Kurse in deiner Mitgliedschaft enthalten sind.','Heute','Vorherige Woche','Nächste Woche','Keine weiteren Kurse an diesem Tag.','Platz per WhatsApp anfragen','Anmeldung geschlossen','Alle Zeiten in Leipziger Ortszeit. Urban Sports Club bittet um Voranmeldung per WhatsApp. Dein Platz ist erst nach Bestätigung reserviert.','Kursplan nicht verfügbar. Erneut versuchen','Kursplan wird geladen …','Kurse'],
-uk:['Розклад для учасників','Посилання відкривають профілі студії. Перевір, які заняття входять до твого абонемента.','Сьогодні','Попередній тиждень','Наступний тиждень','На цей день більше немає занять.','Запитати про місце у WhatsApp','Запис закрито','Час місцевий, за Лейпцигом. Для Urban Sports Club потрібен попередній запис через WhatsApp. Місце заброньовано лише після підтвердження студії.','Не вдалося завантажити розклад. Спробувати ще раз','Завантаження розкладу…','Заняття'],
-ru:['Расписание для участников','Ссылки открывают профили студии. Проверьте, какие занятия входят в ваш абонемент.','Сегодня','Предыдущая неделя','Следующая неделя','На этот день больше нет занятий.','Уточнить наличие места в WhatsApp','Запись закрыта','Время местное, по Лейпцигу. Для Urban Sports Club нужна предварительная запись через WhatsApp. Место забронировано только после подтверждения студии.','Не удалось загрузить расписание. Повторить','Загрузка расписания…','Занятия'],
-en:['Member timetable','These links open our studio profiles. Check which classes your membership covers.','Today','Previous week','Next week','No more classes on this date.','Request a spot on WhatsApp','Booking closed','All times are local to Leipzig. Urban Sports Club requires advance registration via WhatsApp. Your spot is reserved once the studio confirms it.','Schedule unavailable. Try again','Loading schedule…','Classes']
+de:['Kurs buchen','Wähle einen Termin. Die Mitgliedschaft wird beim Check-in geprüft.','Heute','Vorherige Woche','Nächste Woche','Keine weiteren Kurse an diesem Tag.','Buchen','Ausgebucht','Ortszeit Leipzig · Bitte zeige beim Check-in deine Mitgliedschaft.','Kursplan nicht verfügbar. Erneut versuchen','Kursplan wird geladen …','Kurse','Vor- und Nachname','Telefon mit Ländervorwahl','Mitgliedschaft','Verbindlich buchen','Buchung bestätigt','Buchung nicht möglich. Der Termin wurde geändert, ist ausgebucht oder bereits gebucht.','Keine Bestätigung erhalten. Bitte erneut versuchen.','Schließen','Wird gebucht …','Buchungsnummer','Bitte prüfe Name und Telefonnummer.'],
+uk:['Запис на заняття','Вибери заняття. Абонемент перевірять під час візиту.','Сьогодні','Попередній тиждень','Наступний тиждень','На цей день більше немає занять.','Забронювати','Місць немає','Час за Лейпцигом · Покажи абонемент під час візиту.','Розклад недоступний. Повторити','Завантаження…','Заняття','Ім’я та прізвище','Телефон із кодом країни','Партнер','Підтвердити бронювання','Бронювання підтверджено','Заняття змінилося, вільних місць немає або запис уже існує.','Підтвердження не отримано. Спробуй ще раз.','Закрити','Бронюємо…','Номер бронювання','Перевір ім’я та номер телефону.'],
+ru:['Запись на занятие','Выберите занятие. Абонемент проверят при посещении.','Сегодня','Предыдущая неделя','Следующая неделя','На этот день больше нет занятий.','Забронировать','Мест нет','Время по Лейпцигу · Покажите абонемент при посещении.','Расписание недоступно. Повторить','Загрузка…','Занятия','Имя и фамилия','Телефон с кодом страны','Партнёр','Подтвердить бронирование','Бронирование подтверждено','Занятие изменилось, мест нет или запись уже существует.','Подтверждение не получено. Повторите попытку.','Закрыть','Бронируем…','Номер бронирования','Проверьте имя и телефон.'],
+en:['Book a class','Choose a class. Your membership will be checked on arrival.','Today','Previous week','Next week','No more classes on this date.','Book','Full','Leipzig time · Please show your membership at check-in.','Schedule unavailable. Retry','Loading…','Classes','Full name','Phone with country code','Membership','Confirm booking','Booking confirmed','This class has changed, is full or is already booked.','No confirmation received. Please retry.','Close','Booking…','Booking reference','Check your name and phone number.']
 };
+const api='https://app.fitness-stretching-leipzig.de/api/partner-classes';
 let lang=new URLSearchParams(location.search).get('lang');
 if(!Object.hasOwn(words,lang))lang='de';
 $('lang').value=lang;
-let regularData,exceptionsData,services,state=10;
-function isoLocal(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
-function boolValue(value,defaultValue=true){if(value===undefined||value===null)return defaultValue;if(typeof value==='string')return !['false','0','no','off'].includes(value.toLowerCase());return Boolean(value)}
-function firstArray(data,keys){if(Array.isArray(data))return data;for(const key of keys){if(Array.isArray(data?.[key]))return data[key]}return []}
-function weekdayValue(value){
- if(typeof value==='number')return value===0?7:value;
- const raw=String(value??'').trim().toLowerCase();const number=Number(raw);if(Number.isFinite(number)&&number>=0&&number<=7)return number===0?7:number;
- const days={monday:1,mon:1,montag:1,понеділок:1,понедельник:1,tuesday:2,tue:2,dienstag:2,вівторок:2,вторник:2,wednesday:3,wed:3,mittwoch:3,середа:3,среда:3,thursday:4,thu:4,donnerstag:4,четвер:4,четверг:4,friday:5,fri:5,freitag:5,пʼятниця:5,пятница:5,saturday:6,sat:6,samstag:6,субота:6,суббота:6,sunday:7,sun:7,sonntag:7,неділя:7,воскресенье:7};return days[raw]||null;
-}
-function normalizeEvent(event,index=0){return {...event,id:event.id??event.eventId??`event_${index}`,serviceId:event.serviceId??event.service_id??event.service??event.procedureId??event.procedure_id??'',weekday:weekdayValue(event.weekday??event.dayOfWeek??event.day_of_week??event.day),time:event.time??event.startTime??event.start_time??'',duration:event.duration??event.durationMinutes??event.duration_minutes??60,startDate:event.startDate??event.start_date??null,endDate:event.endDate??event.end_date??null,date:event.date??event.eventDate??event.event_date??null,visible:boolValue(event.visible,true),bookingAvailable:boolValue(event.bookingAvailable??event.booking_available,true)}}
-function normalizeRegularData(data){const source=firstArray(data,['regularEvents','events','schedule','items']);return {regularEvents:source.map(normalizeEvent).filter(event=>event.serviceId)}}
-function normalizeExceptionsData(data,regularSource){
- const source=firstArray(data,['exceptions','events','schedule','items']);
- const datedRegular=firstArray(regularSource,['regularEvents','events','schedule','items']).map(normalizeEvent).filter(event=>event.date);
- return {exceptions:[...source.map((event,index)=>{const normalized=normalizeEvent(event,index);let type=String(event.type??event.eventType??event.event_type??'').toLowerCase();if(['one-time','one_time','once','single','addition'].includes(type))type='add';if(['cancel','cancelled','canceled','remove','delete'].includes(type))type='exclude';if(!type&&normalized.date)type='add';return {...normalized,type,regularEventId:event.regularEventId??event.regular_event_id??event.parentId??event.parent_id??null}}),...datedRegular.map(event=>({...event,type:'add'}))]};
-}
-function applicableRegular(date){
- const iso=isoLocal(date), weekday=date.getDay()===0?7:date.getDay();
- return regularData.regularEvents.filter(e=>e.visible!==false&&!e.date&&weekdayValue(e.weekday)===weekday&&(!e.startDate||iso>=e.startDate)&&(!e.endDate||iso<=e.endDate));
-}
-function eventsForDate(date){
- const iso=isoLocal(date); let events=applicableRegular(date).map(e=>({id:e.id,regularEventId:e.id,serviceId:e.serviceId,time:e.time,duration:e.duration,bookingAvailable:e.bookingAvailable!==false,source:'regular'}));
- const ex=exceptionsData.exceptions.filter(x=>x.date===iso&&x.visible!==false);
- const excluded=new Set(ex.filter(x=>x.type==='exclude').map(x=>x.regularEventId)); events=events.filter(e=>!excluded.has(e.regularEventId));
- ex.filter(x=>x.type==='add').forEach(x=>events.push({id:x.id,serviceId:x.serviceId,time:x.time||'',duration:x.duration,bookingAvailable:x.bookingAvailable!==false,source:'exception'}));
- return events.sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
-}
-
+let slots=[],services,state=10,endDate;
+function isoLocal(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 const clock=()=>new Date(new Date().toLocaleString('sv-SE',{timeZone:'Europe/Berlin'}).replace(' ','T'));
 function shift(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12)}
 const monday=d=>shift(d,-((d.getDay()+6)%7));
@@ -99,7 +91,7 @@ let selected=shift(clock(),0);
 const format=(d,opts)=>d.toLocaleDateString(lang,opts);
 function classes(d){
  const now=clock();
- return eventsForDate(d).filter(e=>services.has(e.serviceId)&&isoLocal(d)>=isoLocal(now)&&(isoLocal(d)!==isoLocal(now)||!e.time||e.time.slice(0,5)>now.toTimeString().slice(0,5)));
+ return slots.filter(e=>services.has(e.service)&&e.start.slice(0,10)===isoLocal(d)&&e.start>isoLocal(now)+'T'+now.toTimeString().slice(0,8));
 }
 function choose(d){selected=d;render()}
 function render(){
@@ -117,28 +109,28 @@ function render(){
  }
  if(isoLocal(selected)<isoLocal(now))selected=shift(now,0);
  const start=monday(selected),end=shift(start,6);
+ $('next').disabled=isoLocal(shift(start,7))>=endDate;
  $('prev').disabled=start<=monday(now);
  $('month').textContent=new Intl.DateTimeFormat(lang,{month:'short',year:'numeric'}).formatRange(start,end);
  const full=d=>format(d,{weekday:'long',day:'numeric',month:'long'});
  for(let i=0;i<7;i++){
  const d=shift(start,i),b=document.createElement('button'),count=classes(d).length;
- b.disabled=isoLocal(d)<isoLocal(now);b.setAttribute('aria-pressed',String(isoLocal(d)===isoLocal(selected)));
+ b.disabled=isoLocal(d)<isoLocal(now)||isoLocal(d)>=endDate;b.setAttribute('aria-pressed',String(isoLocal(d)===isoLocal(selected)));
  b.setAttribute('aria-label',full(d)+'. '+t[11]+': '+count);
  if(count)b.className='active';
  b.textContent=format(d,{weekday:'short'});const num=document.createElement('b');num.textContent=d.getDate();b.append(num,document.createElement('i'));b.onclick=()=>{choose(d);$('days').children[i].focus({preventScroll:true})};$('days').append(b);
  }
  $('date').textContent=full(selected);
  for(const e of classes(selected)){
- const s=services.get(e.serviceId),name=s[lang]?.title||s.de.title;
+ const s=services.get(e.service),name=s[lang]?.title||s.de.title;
  const row=document.createElement('div');row.className='row';
  const time=document.createElement('time'),label=document.createElement('strong');
- time.textContent=e.time;
- if(e.time&&Number(e.duration)){const [h,m]=e.time.split(':').map(Number);time.textContent+=' – '+new Date(2000,0,1,h,m+Number(e.duration)).toTimeString().slice(0,5)}
+ time.textContent=e.start.slice(11,16);
+ if(e.start.slice(11,16)&&Number(e.duration)){const [h,m]=e.start.slice(11,16).split(':').map(Number);time.textContent+=' – '+new Date(2000,0,1,h,m+Number(e.duration)).toTimeString().slice(0,5)}
  label.textContent=name;row.append(time,label);
- const action=document.createElement(e.bookingAvailable?'a':'small');action.textContent=t[e.bookingAvailable?6:7];
- if(e.bookingAvailable){
- action.className='action';action.target='_blank';action.rel='noopener noreferrer';
- action.href='https://wa.me/4917624785836?text='+encodeURIComponent('Hallo! Kann ich für „'+s.de.title+'“ am '+selected.toLocaleDateString('de-DE')+' um '+e.time+' Uhr einen Platz über meine Mitgliedschaft reservieren?');
+ const action=document.createElement(e.open?'button':'small');action.textContent=t[e.open?6:7];
+ if(e.open){
+ action.className='action';action.onclick=()=>book(e,name,full(selected));
  }
  row.append(action);$('list').append(row);
  }
@@ -147,20 +139,49 @@ function render(){
 $('lang').onchange=e=>{lang=e.target.value;history.replaceState(null,'','?lang='+lang);render()};
 $('today').onclick=()=>choose(shift(clock(),0));
 $('prev').onclick=()=>choose(shift(selected,-7));
-$('next').onclick=()=>choose(shift(selected,7));
+$('next').onclick=()=>choose(shift(monday(selected),7));
 async function load(initial=false){
  state=10;render();
  try{
- const [r,x,p]=await Promise.all(['regular_schedule','schedule_exceptions','prices'].map(async file=>{
- const response=await fetch('content/'+file+'.json',{cache:'no-store',signal:AbortSignal.timeout(15000)});
- if(!response.ok)throw Error(file);return response.json()}));
- if(![r.regularEvents,x.exceptions,p.services].every(Array.isArray))throw Error('schedule');
- regularData=normalizeRegularData(r);exceptionsData=normalizeExceptionsData(x,r);
- services=new Map(p.services.filter(s=>s.category==='fitness'&&s.visible!==false).map(s=>[s.id,s]));
+ const [r,p]=await Promise.all([api,'content/prices.json'].map(async url=>{
+ if(url.startsWith('__'))throw Error();
+ const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(15000)});
+ if(!response.ok)throw Error();return response.json()}));
+ if(!Array.isArray(r.times)||!r.end)throw Error();
+ slots=r.times;endDate=r.end;
+ services=new Map(p.services.map(s=>[s.id,s]));
  state=0;
- if(initial===true)for(let i=0;i<14;i++){const d=shift(clock(),i);if(classes(d).length){selected=d;break}}
+ if(initial===true)for(let i=0;i<14;i++){const d=shift(clock(),i);if(classes(d).some(e=>e.open)){selected=d;break}}
  }catch{state=9}
  render();
+}
+function book(slot,name,date){
+ const t=words[lang],form=$('reserve'),modal=$('modal'),btn=$('submit');
+ form.reset();form.hidden=false;btn.disabled=false;
+ $('course').textContent=name;$('when').textContent=date+' · '+slot.start.slice(11,16);
+ $('result').textContent='';
+ for(const [id,i] of [['ln',12],['lt',13],['lp',14],['submit',15],['close',19]])$(id).textContent=t[i];
+ let request=crypto.randomUUID(),last='';
+ modal.oncancel=e=>{if($('close').disabled)e.preventDefault()};
+ $('close').onclick=()=>modal.close();
+ modal.onclose=()=>{form.reset();load()};
+ form.onsubmit=async ev=>{
+ ev.preventDefault();if(btn.disabled)return;
+ const payload={id:slot.id,start:slot.start,service:slot.service,name:$('client').value.trim(),provider:$('provider').value,phone:$('phone').value.replace(/[ ()-]/g,'').replace(/^00/,'+')};
+ if(!/^\+[1-9]\d{7,14}$/.test(payload.phone)||payload.name.length<2){$('result').textContent=t[22];return}
+ if(last!==JSON.stringify(payload))request=crypto.randomUUID();
+ last=JSON.stringify(payload);
+ for(const el of form.elements)el.disabled=true;
+ $('close').disabled=true;$('result').textContent=t[20];
+ try{
+ const res=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,request}),signal:AbortSignal.timeout(15000)});
+ const data=await res.json();
+ if(res.ok&&data.code){form.hidden=true;$('result').textContent=t[16]+' ✓ · '+t[21]+' '+data.code}
+ else $('result').textContent=t[res.status===409?17:res.status===400?22:18];
+ }catch{$('result').textContent=t[18]}
+ finally{for(const el of form.elements)el.disabled=false;$('close').disabled=false}
+ };
+ modal.showModal();
 }
 load(true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!state)load()});
