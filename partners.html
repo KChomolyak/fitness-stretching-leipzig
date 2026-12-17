@@ -62,7 +62,6 @@ dialog a{text-decoration:underline;font-size:14px}
 <dialog id="modal" aria-labelledby="course">
 <h2 id="course"></h2><p id="when"></p>
 <form id="reserve">
-<label><span id="lp"></span><select id="provider" required><option value="">—</option><option value="usc">Urban Sports Club</option><option value="wellpass">EGYM Wellpass</option></select></label>
 <label><span id="ln"></span><input id="client" autocomplete="name" required minlength="2" maxlength="90"></label>
 <label><span id="lt"></span><input id="phone" type="tel" autocomplete="tel" placeholder="+49 …" required maxlength="24"></label>
 <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz ↗</a>
@@ -79,7 +78,16 @@ ru:['Запись на занятие','Выберите занятие. Або�
 en:['Book a class','Choose a class. Your membership will be checked on arrival.','Today','Previous week','Next week','No more classes on this date.','Book','Full','Leipzig time · Please show your membership at check-in.','Schedule unavailable. Retry','Loading…','Classes','Full name','Phone with country code','Membership','Confirm booking','Booking confirmed','This class has changed, is full or is already booked.','No confirmation received. Please retry.','Close','Booking…','Booking reference','Check your name and phone number.']
 };
 const api='https://app.fitness-stretching-leipzig.de/api/partner-classes';
-let lang=new URLSearchParams(location.search).get('lang');
+const params=new URLSearchParams(location.search);
+const code=params.get('partner');
+const provider=params.getAll('partner').length===1 && ['usc','wellpass'].includes(code) ? code : null;
+const instructions={
+ de:'Bitte öffne den Buchungslink aus dem Studioprofil in deiner Partner-App, um einen Platz zu buchen.',
+ uk:'Щоб забронювати місце, відкрий посилання на запис у профілі студії в застосунку свого партнера.',
+ ru:'Чтобы забронировать место, откройте ссылку для записи в профиле студии в приложении вашего партнёра.',
+ en:'To book, open the booking link in the studio profile in your membership app.'
+};
+let lang=params.get('lang');
 if(!Object.hasOwn(words,lang))lang='de';
 $('lang').value=lang;
 let slots=[],services,state=10,endDate;
@@ -100,6 +108,7 @@ function render(){
  document.title=t[0]+' · Fitness Stretching Leipzig';
  $('back').href='./?lang='+lang+'#schedule';
  for(const [id,i] of [['title',0],['hint',1],['today',2],['note',8]])$(id).textContent=t[i];
+ if(!provider){$('hint').textContent=instructions[lang];$('hint').style.fontWeight='bold';$('title').textContent={de:'Kursplan',uk:'Розклад занять',ru:'Расписание занятий',en:'Class schedule'}[lang]};
  $('prev').setAttribute('aria-label',t[3]);$('next').setAttribute('aria-label',t[4]);
  $('days').replaceChildren();$('list').replaceChildren();
  $('month').textContent=$('date').textContent='';
@@ -132,11 +141,11 @@ function render(){
  if(e.open){
  action.className='action';action.onclick=()=>book(e,name,full(selected));
  }
- row.append(action);$('list').append(row);
+ if(provider||!e.open)row.append(action);$('list').append(row);
  }
  if(!$('list').children.length)$('list').textContent=t[5];
 }
-$('lang').onchange=e=>{lang=e.target.value;history.replaceState(null,'','?lang='+lang);render()};
+$('lang').onchange=e=>{lang=e.target.value;const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);render()};
 $('today').onclick=()=>choose(shift(clock(),0));
 $('prev').onclick=()=>choose(shift(selected,-7));
 $('next').onclick=()=>choose(shift(monday(selected),7));
@@ -156,18 +165,19 @@ async function load(initial=false){
  render();
 }
 function book(slot,name,date){
+ if(!provider)return;
  const t=words[lang],form=$('reserve'),modal=$('modal'),btn=$('submit');
  form.reset();form.hidden=false;btn.disabled=false;
  $('course').textContent=name;$('when').textContent=date+' · '+slot.start.slice(11,16);
  $('result').textContent='';
- for(const [id,i] of [['ln',12],['lt',13],['lp',14],['submit',15],['close',19]])$(id).textContent=t[i];
+ for(const [id,i] of [['ln',12],['lt',13],['submit',15],['close',19]])$(id).textContent=t[i];
  let request=crypto.randomUUID(),last='';
  modal.oncancel=e=>{if($('close').disabled)e.preventDefault()};
  $('close').onclick=()=>modal.close();
  modal.onclose=()=>{form.reset();load()};
  form.onsubmit=async ev=>{
  ev.preventDefault();if(btn.disabled)return;
- const payload={id:slot.id,start:slot.start,service:slot.service,name:$('client').value.trim(),provider:$('provider').value,phone:$('phone').value.replace(/[ ()-]/g,'').replace(/^00/,'+')};
+ const payload={id:slot.id,start:slot.start,service:slot.service,name:$('client').value.trim(),provider,phone:$('phone').value.replace(/[ ()-]/g,'').replace(/^00/,'+')};
  if(!/^\+[1-9]\d{7,14}$/.test(payload.phone)||payload.name.length<2){$('result').textContent=t[22];return}
  if(last!==JSON.stringify(payload))request=crypto.randomUUID();
  last=JSON.stringify(payload);
