@@ -8,7 +8,7 @@
       "time": "18:30",
       "duration": 60,
       "startDate": "2026-08-01",
-      "endDate": null,
+      "endDate": "2027-01-01",
       "visible": true
     },
     {
@@ -98,6 +98,16 @@
       "time": "17:00",
       "duration": 60,
       "startDate": "2026-08-01",
+      "endDate": null,
+      "visible": true
+    },
+    {
+      "id": "regular_be7fa0c8-c713-4039-bf64-8dc724d1c43f",
+      "serviceId": "back",
+      "weekday": 1,
+      "time": "18:30",
+      "duration": 60,
+      "startDate": "2027-01-02",
       "endDate": null,
       "visible": true
     }
