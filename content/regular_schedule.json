@@ -118,6 +118,16 @@
       "time": "18:40",
       "duration": 90,
       "startDate": "2027-01-02",
+      "endDate": "2027-01-01",
+      "visible": true
+    },
+    {
+      "id": "regular_33d7a93e-fa8d-4e73-a98d-73c406a90a81",
+      "serviceId": "back",
+      "weekday": 1,
+      "time": "18:40",
+      "duration": 90,
+      "startDate": "2027-01-02",
       "endDate": null,
       "visible": true
     }
